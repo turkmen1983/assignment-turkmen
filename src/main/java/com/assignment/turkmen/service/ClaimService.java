@@ -48,8 +48,9 @@ public class ClaimService {
                 .build();
     }
 
+    @Transactional(readOnly = true)
     public List<ClaimResponse> getClaimsForUser(Long userId) {
-        return itemClaimRepository.findByUserId(userId)
+        return itemClaimRepository.findByUserIdFetchItem(userId)   // <-- use fetch-join method
                 .stream()
                 .map(claim -> ClaimResponse.builder()
                         .claimId(claim.getId())
@@ -58,7 +59,7 @@ public class ClaimService {
                         .quantity(claim.getQuantity())
                         .userId(claim.getUserId())
                         .build())
-                .collect(Collectors.toList());
+                .toList();
     }
 }
 
